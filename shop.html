@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Shop | Rossal Tual Immess Limited</title>
 <meta name="description" content="Shop new and made-to-order clothing from Rossal Tual Immess Limited, Port Moresby. Order by WhatsApp.">
+<link rel="canonical" href="https://www.rossaltualimess.com/shop.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Shop | Rossal Tual Immess Limited, Port Moresby">
+<meta property="og:description" content="Suits, uniforms, lawyer gowns, special-day outfits, children's wear and work wear. Order by WhatsApp +675 7511 5193.">
+<meta property="og:image" content="https://www.rossaltualimess.com/tailored-suits.png">
+<meta property="og:url" content="https://www.rossaltualimess.com/shop.html">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 :root{--navy:#061a3a;--navy2:#0b2a58;--gold:#d9a329;--gold2:#f1c65c;--cream:#f8f6f0;--ink:#14213d;--muted:#637083;--line:#dfe4eb;--green:#1f7a4d;--red:#b3362b;--shadow:0 18px 50px rgba(6,26,58,.14)}
 *{box-sizing:border-box}
@@ -73,9 +80,16 @@ footer a{color:var(--gold2)}
 .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--navy);color:#fff;padding:11px 18px;border-radius:99px;font-weight:700;font-size:14px;transition:.25s;z-index:80}
 .toast.show{transform:translateX(-50%)}
 @media(max-width:640px){.navlinks a{display:none}.card img{height:240px}.search{min-width:0;width:100%}}
+.notice{display:block;background:var(--gold);color:var(--navy);text-align:center;font-weight:800;font-size:13px;padding:9px 12px}
+.notice u{white-space:nowrap}
+.floatwa{position:fixed;right:18px;bottom:18px;z-index:50;background:#1f9d55;color:#fff;border-radius:99px;padding:13px 17px;font-weight:800;font-size:14px;box-shadow:0 10px 25px rgba(0,0,0,.25)}
+.sharebar{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.sharebar a{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:8px;padding:9px 13px;font-weight:700;font-size:13px}
+.shareitem{background:none;border:1px solid var(--line);border-radius:8px;padding:10px 11px;cursor:pointer;font-size:14px}
 </style>
 </head>
 <body>
+<a class="notice" href="sewing-school.html">📢 New: Mama's School of Sewing Excellence — classes begin January 2027, registration open for men &amp; women. <u>Read the notice →</u></a>
 <header><div class="container nav">
   <a href="index.html" class="brand"><div class="logo">RTI</div><div><strong>ROSSAL TUAL<br>IMMESS LIMITED</strong><span>Specialist in Clothing & Footwear</span></div></a>
   <div class="navlinks"><a href="index.html">Home</a><a href="catalogue.html">Catalogue</a><a href="index.html#contact">Contact</a>
@@ -87,6 +101,7 @@ footer a{color:var(--gold2)}
   <h1>Shop our latest pieces</h1>
   <p>New and made-to-order clothing from Rossal Tual Immess Limited. Add what you like to your cart and send your order to us on WhatsApp — we confirm price, fitting and delivery or pickup with you directly.</p>
   <div class="steps"><span>1 · Choose items & size</span><span>2 · Send order by WhatsApp</span><span>3 · We confirm & arrange payment</span></div>
+  <div class="sharebar"><a id="shareShopWa" href="#">Share this shop on WhatsApp</a><a id="shareShopFb" href="#" target="_blank" rel="noopener">Share on Facebook</a></div>
 </div></section>
 
 <main class="container">
@@ -100,6 +115,7 @@ footer a{color:var(--gold2)}
 
 <footer><div class="container">© <span id="yr"></span> Rossal Tual Immess Limited · Ahiua Street, Gordons, Port Moresby · <a href="https://wa.me/67575115193">WhatsApp +675 7511 5193</a> · <a href="mailto:sales@rossaltualimess.com">sales@rossaltualimess.com</a></div></footer>
 
+<a class="floatwa" href="https://wa.me/67575115193?text=Hello%2C%20I%20saw%20your%20online%20shop%20and%20have%20a%20question.">💬 WhatsApp us</a>
 <div class="overlay" id="overlay" onclick="closeCart()"></div>
 <aside class="drawer" id="drawer" aria-label="Shopping cart">
   <div class="dhead"><h2>Your order</h2><button class="x" onclick="closeCart()" aria-label="Close">×</button></div>
@@ -144,7 +160,7 @@ function render(){
     const sizes=(i.sizes&&i.sizes.length?i.sizes:["One size"]).map(s=>`<option>${esc(s)}</option>`).join("");
     return `<article class="card"><div class="imgwrap"><img src="${esc(i.image)}" alt="${esc(i.name)}" loading="lazy"><span class="badge ${st}">${label[st]||st}</span></div>
     <div class="body"><div class="cat">${esc(i.category)}</div><h3>${esc(i.name)}</h3><p>${esc(i.description)}</p><div class="price">${price}</div>
-    <div class="row"><select id="size-${esc(i.id)}" aria-label="Size" ${sold?"disabled":""}>${sizes}</select><button class="add" ${sold?"disabled":""} onclick="addToCart('${esc(i.id)}')">${sold?"Sold out":"Add"}</button></div></div></article>`}).join("");
+    <div class="row"><select id="size-${esc(i.id)}" aria-label="Size" ${sold?"disabled":""}>${sizes}</select><button class="add" ${sold?"disabled":""} onclick="addToCart('${esc(i.id)}')">${sold?"Sold out":"Add"}</button><button class="shareitem" title="Share on WhatsApp" aria-label="Share ${esc(i.name)} on WhatsApp" onclick="shareItem('${esc(i.id)}')">↗</button></div></div></article>`}).join("");
 }
 function save(){try{localStorage.setItem("rti_cart",JSON.stringify(cart))}catch(e){}}
 function addToCart(id){
@@ -176,7 +192,12 @@ function sendEmail(){if(!ready())return false;location.href="mailto:"+EMAIL+"?su
 function openCart(){document.getElementById("drawer").classList.add("open");document.getElementById("overlay").classList.add("open")}
 function closeCart(){document.getElementById("drawer").classList.remove("open");document.getElementById("overlay").classList.remove("open")}
 function toast(m){const t=document.getElementById("toast");t.textContent=m;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),1800)}
-load();
+const SHOP="https://www.rossaltualimess.com/shop.html";
+document.getElementById("shareShopWa").href="https://wa.me/?text="+encodeURIComponent("Check out the Rossal Tual Immess Limited online shop — suits, uniforms, lawyer gowns, special-day outfits and more, made to fit in Port Moresby: "+SHOP);
+document.getElementById("shareShopFb").href="https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(SHOP);
+function shareItem(id){const i=items.find(x=>x.id===id);if(!i)return;const t=i.name+(i.price!=null?" — "+kina(i.price):"")+" from Rossal Tual Immess Limited. Order here: "+SHOP+"#"+id;
+ if(navigator.share){navigator.share({title:i.name,text:t,url:SHOP+"#"+id}).catch(()=>{})}else window.open("https://wa.me/?text="+encodeURIComponent(t),"_blank")}
+load().then(()=>{const h=location.hash.slice(1);if(h){const el=document.getElementById("size-"+h);if(el)el.closest(".card").scrollIntoView({behavior:"smooth",block:"center"})}});
 </script>
 </body>
 </html>
