@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Staff | Sewing School Registrations</title>
+<style>
+:root{--navy:#061a3a;--navy2:#0b2a58;--gold:#d9a329;--cream:#f8f6f0;--ink:#14213d;--muted:#637083;--line:#dfe4eb;--red:#b3362b;--green:#1f7a4d;--amber:#b7791f}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif;background:var(--cream);font-size:15px}
+.top{background:var(--navy);color:#fff;padding:12px 4%;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.top b{color:var(--gold)}.top small{color:#c9d3e0}
+.wrap{width:min(1240px,94%);margin:20px auto 60px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px}
+.btn{background:var(--navy);color:#fff;border:0;border-radius:8px;padding:10px 14px;font-weight:700;font-size:14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn.gold{background:var(--gold);color:var(--navy)}.btn.ghost{background:#fff;color:var(--navy);border:1px solid var(--line)}.btn.wa{background:#1f9d55}.btn.red{background:var(--red)}
+.btn.sm{padding:7px 10px;font-size:13px}
+input,select,textarea{font:inherit;padding:9px 11px;border:1px solid #cfd6e0;border-radius:8px;width:100%;background:#fff}
+label{font-size:13px;font-weight:700;color:#33415c;display:block}
+label input,label select,label textarea{margin-top:5px}
+.login{max-width:420px;margin:60px auto}
+.stats{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:16px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}
+.stat small{color:var(--muted);font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.06em}.stat b{display:block;font-size:24px;margin-top:4px;color:var(--navy)}
+.tabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.tab{border:1px solid var(--line);background:#fff;border-radius:99px;padding:8px 15px;font-weight:700;cursor:pointer}
+.tab.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}.filters>*{width:auto;min-width:160px}
+.tablewrap{overflow:auto;background:#fff;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;min-width:900px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{background:#f3f5f8;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+tbody tr{cursor:pointer}tbody tr:hover{background:#fbf7ec}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.tag{display:inline-block;border-radius:99px;padding:3px 9px;font-size:12px;font-weight:800}
+.t-Paid{background:#e3f4ea;color:var(--green)}.t-Part{background:#fdf1dc;color:var(--amber)}.t-Unpaid{background:#fde8e6;color:var(--red)}.t-Fee{background:#eef1f6;color:var(--muted)}
+.overlay{position:fixed;inset:0;background:rgba(6,26,58,.45);z-index:20}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(620px,100%);background:#fff;z-index:30;overflow:auto;padding:22px}
+.drawer h2{margin:0 0 4px;font:700 24px Georgia,serif}
+.kv{display:grid;grid-template-columns:170px 1fr;gap:6px 12px;font-size:14px;margin:14px 0}.kv dt{color:var(--muted)}.kv dd{margin:0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sec{border-top:1px solid var(--line);padding-top:16px;margin-top:16px}
+.sec h3{margin:0 0 10px;font-size:16px}
+.pay{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.msg{padding:10px 12px;border-radius:8px;margin:10px 0;font-weight:600}.msg.ok{background:#e3f4ea;color:var(--green)}.msg.bad{background:#fde8e6;color:var(--red)}
+.muted{color:var(--muted)}
+.hide{display:none!important}
+@media(max-width:900px){.stats{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}.grid2,.kv{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="top"><div><b>Rossal Tual Immess</b> · Sewing School Registrations</div><div id="who"></div></div>
+
+<!-- LOGIN -->
+<div class="login card hide" id="loginBox">
+  <h2 style="margin-top:0;font-family:Georgia,serif">Staff sign in</h2>
+  <p class="muted">Enter your staff email. We will email you a sign-in link.</p>
+  <label>Email<input id="loginEmail" type="email" autocomplete="email" placeholder="tailoring@rossaltualimess.com"></label>
+  <div style="margin-top:12px"><button class="btn" onclick="sendLink()">Email me a sign-in link</button></div>
+  <div id="loginMsg"></div>
+</div>
+
+<!-- APP -->
+<div class="wrap hide" id="app">
+  <div class="stats" id="stats"></div>
+  <div class="tabs">
+    <button class="tab on" data-v="list">Applicants</button>
+    <button class="tab" data-v="match">Match bank statement</button>
+    <button class="tab" data-v="settings">Fee & bank settings</button>
+  </div>
+
+  <section id="v-list">
+    <div class="filters">
+      <input id="q" placeholder="Search name, phone, reference…" oninput="renderList()" style="min-width:260px">
+      <select id="fStatus" onchange="renderList()"><option value="">All application statuses</option><option>Submitted</option><option>Accepted</option><option>Waitlisted</option><option>Enrolled</option><option>Withdrawn</option><option>Rejected</option></select>
+      <select id="fPay" onchange="renderList()"><option value="">All payment statuses</option><option>Unpaid</option><option>Part paid</option><option>Paid</option><option>Fee not set</option></select>
+      <select id="fGender" onchange="renderList()"><option value="">Men & women</option><option>Female</option><option>Male</option></select>
+      <button class="btn ghost" onclick="exportCsv()">⬇ Export CSV</button>
+      <button class="btn ghost" onclick="load()">↻ Refresh</button>
+    </div>
+    <div class="tablewrap"><table><thead><tr><th>Reference</th><th>Name</th><th>Gender</th><th>Phone</th><th>Applied</th><th>Status</th><th class="num">Fee</th><th class="num">Paid</th><th class="num">Balance</th><th>Payment</th></tr></thead><tbody id="rows"></tbody></table></div>
+    <p class="muted" id="count"></p>
+  </section>
+
+  <section id="v-match" class="hide">
+    <div class="card">
+      <h3 style="margin-top:0">Match payments from a bank statement</h3>
+      <p class="muted">Download your account statement from internet banking (CSV or copy the lines), then paste it below. Lines containing a reference such as <b>MSSE-2026-0001</b> are matched to the applicant. Check each amount, then record the ones you confirm.</p>
+      <textarea id="stmt" rows="8" placeholder="Paste statement lines here…"></textarea>
+      <div style="margin-top:10px"><button class="btn" onclick="matchStatement()">Find references</button></div>
+      <div id="matchOut" style="margin-top:14px"></div>
+    </div>
+  </section>
+
+  <section id="v-settings" class="hide">
+    <div class="card">
+      <h3 style="margin-top:0">Fee & bank deposit details</h3>
+      <p class="muted">These details are shown to applicants after they apply and used in WhatsApp reminders. Leave the fee empty until it is confirmed.</p>
+      <div class="grid2">
+        <label>School name<input id="s_school_name"></label>
+        <label>Intake<input id="s_intake" placeholder="January 2027"></label>
+        <label>Registration fee (PGK)<input id="s_fee_amount" type="number" min="0" step="0.01" placeholder="To be confirmed"></label>
+        <label>Instalments<select id="s_allow_instalments"><option value="true">Allowed (full or part payments)</option><option value="false">Full payment only</option></select></label>
+        <label>Bank<input id="s_bank_name" placeholder="Bank name"></label>
+        <label>Branch<input id="s_branch"></label>
+        <label>Account name<input id="s_account_name"></label>
+        <label>Account number<input id="s_account_number" autocomplete="off"></label>
+        <label style="grid-column:1/-1">Payment instructions<textarea id="s_payment_instructions" rows="3"></textarea></label>
+        <label>Online registration<select id="s_registration_open"><option value="true">Open</option><option value="false">Closed</option></select></label>
+      </div>
+      <div style="margin-top:14px"><button class="btn gold" onclick="saveSettings()">Save settings</button></div>
+      <div id="setMsg"></div>
+    </div>
+  </section>
+</div>
+
+<div class="overlay hide" id="ov" onclick="closeDrawer()"></div>
+<aside class="drawer hide" id="drawer"></aside>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const sb=supabase.createClient("https://nubmfcxnoakvykvbpryk.supabase.co","sb_publishable_0tvQUFDB_3z9qgT6L5sfqg_EiA2Z2sU");
+let apps=[],settings={},current=null;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const kina=n=>n==null?"—":"K"+Number(n).toLocaleString("en-PG",{minimumFractionDigits:2,maximumFractionDigits:2});
+const day=d=>d?new Date(d).toLocaleDateString("en-AU",{day:"2-digit",month:"short",year:"numeric",timeZone:"Pacific/Port_Moresby"}):"";
+const tagClass=s=>"t-"+String(s).split(" ")[0];
+function msg(el,text,ok){$(el).innerHTML=`<div class="msg ${ok?"ok":"bad"}">${esc(text)}</div>`;if(ok)setTimeout(()=>$(el).innerHTML="",4000)}
+
+async function sendLink(){
+  const email=$("loginEmail").value.trim();if(!email)return;
+  const {error}=await sb.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+location.pathname}});
+  error?msg("loginMsg",error.message,false):msg("loginMsg","Check your inbox for the sign-in link (also check spam).",true);
+}
+async function signOut(){await sb.auth.signOut();location.reload()}
+
+async function start(){
+  const {data:{session}}=await sb.auth.getSession();
+  if(!session){$("loginBox").classList.remove("hide");$("app").classList.add("hide");$("who").innerHTML="";return}
+  $("who").innerHTML=`<small>${esc(session.user.email)}</small> <button class="btn sm ghost" onclick="signOut()">Sign out</button>`;
+  const {data:ok}=await sb.rpc("is_staff");
+  if(!ok){$("loginBox").classList.remove("hide");$("loginBox").innerHTML=`<h2 style="margin-top:0">No access</h2><p class="muted">${esc(session.user.email)} is not on the staff list. Ask the administrator to add it.</p><button class="btn" onclick="signOut()">Sign out</button>`;return}
+  $("loginBox").classList.add("hide");$("app").classList.remove("hide");
+  await load();
+}
+sb.auth.onAuthStateChange((ev)=>{if(ev==="SIGNED_IN"||ev==="SIGNED_OUT")start()});
+
+async function load(){
+  const [a,s]=await Promise.all([sb.from("application_balances").select("*").order("created_at",{ascending:false}),sb.from("school_settings").select("*").eq("id",1).single()]);
+  if(a.error){alert(a.error.message);return}
+  apps=a.data||[];settings=s.data||{};
+  fillSettings();renderStats();renderList();
+}
+function renderStats(){
+  const n=apps.length,f=apps.filter(x=>x.gender==="Female").length,m=n-f;
+  const paid=apps.filter(x=>x.payment_status==="Paid").length,part=apps.filter(x=>x.payment_status==="Part paid").length;
+  const coll=apps.reduce((s,x)=>s+Number(x.total_paid||0),0),owing=apps.reduce((s,x)=>s+Math.max(0,Number(x.balance||0)),0);
+  $("stats").innerHTML=[["Applicants",n],["Women / Men",f+" / "+m],["Fully paid",paid],["Part paid",part],["Collected",kina(coll)],["Still owing",settings.fee_amount==null&&!apps.some(x=>x.fee_due!=null)?"Fee not set":kina(owing)]]
+    .map(([k,v])=>`<div class="stat"><small>${k}</small><b>${esc(v)}</b></div>`).join("");
+}
+function filtered(){
+  const q=$("q").value.toLowerCase(),st=$("fStatus").value,ps=$("fPay").value,g=$("fGender").value;
+  return apps.filter(x=>(!st||x.status===st)&&(!ps||x.payment_status.startsWith(ps))&&(!g||x.gender===g)&&(!q||[x.ref,x.full_name,x.phone,x.whatsapp,x.organisation].join(" ").toLowerCase().includes(q)));
+}
+function renderList(){
+  const list=filtered();
+  $("rows").innerHTML=list.length?list.map(x=>`<tr onclick="openApp('${x.id}')"><td><b>${esc(x.ref)}</b></td><td>${esc(x.full_name)}</td><td>${esc(x.gender)}</td><td>${esc(x.phone)}</td><td>${day(x.created_at)}</td><td>${esc(x.status)}</td><td class="num">${kina(x.fee)}</td><td class="num">${kina(x.total_paid)}</td><td class="num">${x.balance==null?"—":kina(x.balance)}</td><td><span class="tag ${tagClass(x.payment_status)}">${esc(x.payment_status)}</span></td></tr>`).join("")
+    :`<tr><td colspan="10" class="muted" style="text-align:center;padding:30px">No applications yet.</td></tr>`;
+  $("count").textContent=`${list.length} of ${apps.length} applications shown`;
+}
+
+function waNumber(x){let n=(x.whatsapp||x.phone||"").replace(/\D/g,"");if(n.length===8)n="675"+n;return n}
+function reminderText(x){
+  const lines=[`Hello ${x.full_name},`,``,`Thank you for applying to ${settings.school_name||"Mama's School of Sewing Excellence"} (${settings.intake||""}).`,`Your reference: ${x.ref}`];
+  if(x.fee!=null){lines.push(`Registration fee: ${kina(x.fee)}`,`Paid so far: ${kina(x.total_paid)}`,`Balance: ${kina(x.balance)}`)}
+  if(settings.account_number){lines.push(``,`Please pay to:`,`${settings.bank_name||""}${settings.branch?" – "+settings.branch:""}`,`Account name: ${settings.account_name||""}`,`Account number: ${settings.account_number}`,`Quote reference ${x.ref} when you pay and send us a photo of the deposit slip.`)}
+  lines.push(``,`Rossal Tual Immess Limited · +675 7511 5193 / +675 7511 3978`);return lines.join("\n");
+}
+async function openApp(id){
+  const x=apps.find(a=>a.id===id);if(!x)return;current=x;
+  const {data:pays}=await sb.from("payments").select("*").eq("application_id",id).order("paid_on",{ascending:false});
+  const rows=[["Phone",x.phone],["WhatsApp",x.whatsapp],["Email",x.email],["Date of birth",x.date_of_birth],["Area / suburb",x.address],["Province",x.province],["Emergency contact",[x.emergency_name,x.emergency_phone].filter(Boolean).join(" · ")],["Education",x.education],["Sewing experience",x.experience],["Own machine",x.owns_machine==null?"":(x.owns_machine?"Yes":"No")],["Preferred time",x.preferred_session],["Organisation",x.organisation],["Heard from",x.heard_from],["Goals",x.goals],["Applied",day(x.created_at)]].filter(r=>r[1]);
+  $("drawer").innerHTML=`<div style="display:flex;justify-content:space-between;gap:10px"><div><div class="muted" style="font-weight:800">${esc(x.ref)}</div><h2>${esc(x.full_name)}</h2><div class="muted">${esc(x.gender)}</div></div><button class="btn ghost sm" onclick="closeDrawer()">✕ Close</button></div>
+  <dl class="kv">${rows.map(r=>`<dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd>`).join("")}</dl>
+  <div class="sec"><h3>Application</h3><div class="grid2">
+    <label>Status<select id="d_status">${["Submitted","Accepted","Waitlisted","Enrolled","Withdrawn","Rejected"].map(s=>`<option ${s===x.status?"selected":""}>${s}</option>`).join("")}</select></label>
+    <label>Fee for this applicant (PGK)<input id="d_fee" type="number" min="0" step="0.01" value="${x.fee_due??""}" placeholder="School fee: ${settings.fee_amount??"not set"}"></label>
+    <label style="grid-column:1/-1">Staff notes<textarea id="d_notes" rows="2">${esc(x.staff_notes||"")}</textarea></label></div>
+    <div style="margin-top:10px"><button class="btn" onclick="saveApp()">Save changes</button></div><div id="dMsg"></div></div>
+  <div class="sec"><h3>Payments · fee ${kina(x.fee)} · paid ${kina(x.total_paid)} · balance ${x.balance==null?"—":kina(x.balance)} <span class="tag ${tagClass(x.payment_status)}">${esc(x.payment_status)}</span></h3>
+    ${(pays||[]).map(p=>`<div class="pay"><span>${esc(p.paid_on)} · ${esc(p.method)}${p.receipt_ref?" · "+esc(p.receipt_ref):""}${p.notes?" · "+esc(p.notes):""}</span><span><b>${kina(p.amount)}</b> <button class="btn sm ghost" onclick="delPay('${p.id}')" title="Delete this payment">✕</button></span></div>`).join("")||'<p class="muted">No payments recorded.</p>'}
+    <div class="grid2" style="margin-top:12px">
+      <label>Amount (PGK)<input id="p_amount" type="number" min="0.01" step="0.01" value="${x.balance>0?x.balance:""}"></label>
+      <label>Date paid<input id="p_date" type="date" value="${new Date().toLocaleDateString("en-CA",{timeZone:"Pacific/Port_Moresby"})}"></label>
+      <label>Method<select id="p_method"><option>Bank deposit</option><option>Bank transfer</option><option>Cash</option><option>Mobile money</option><option>Other</option></select></label>
+      <label>Bank receipt / slip no.<input id="p_ref"></label></div>
+    <div style="margin-top:10px"><button class="btn gold" onclick="addPay()">Record payment</button></div><div id="pMsg"></div></div>
+  <div class="sec"><h3>Follow up</h3><div style="display:flex;gap:8px;flex-wrap:wrap">
+    <a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${waNumber(x)}?text=${encodeURIComponent(reminderText(x))}">💬 WhatsApp fee reminder</a>
+    <a class="btn ghost" href="tel:${esc(x.phone)}">📞 Call</a>
+    ${x.email?`<a class="btn ghost" href="mailto:${esc(x.email)}?subject=${encodeURIComponent("Sewing school registration "+x.ref)}&body=${encodeURIComponent(reminderText(x))}">✉ Email</a>`:""}</div>
+    <p class="muted" style="font-size:13px">The reminder opens WhatsApp with the message ready — you review it and press send.</p></div>`;
+  $("drawer").classList.remove("hide");$("ov").classList.remove("hide");
+}
+function closeDrawer(){$("drawer").classList.add("hide");$("ov").classList.add("hide");current=null}
+async function refreshCurrent(){const id=current&&current.id;await load();if(id)openApp(id)}
+async function saveApp(){
+  const fee=$("d_fee").value;
+  const {error}=await sb.from("applications").update({status:$("d_status").value,fee_due:fee===""?null:Number(fee),staff_notes:$("d_notes").value||null}).eq("id",current.id);
+  if(error)return msg("dMsg",error.message,false);await refreshCurrent();msg("dMsg","Saved.",true);
+}
+async function addPay(){
+  const amount=Number($("p_amount").value);if(!(amount>0))return msg("pMsg","Enter an amount.",false);
+  const {error}=await sb.from("payments").insert({application_id:current.id,amount,paid_on:$("p_date").value,method:$("p_method").value,receipt_ref:$("p_ref").value||null});
+  if(error)return msg("pMsg",error.message,false);await refreshCurrent();msg("pMsg","Payment recorded.",true);
+}
+async function delPay(id){if(!confirm("Delete this payment record? This cannot be undone."))return;const {error}=await sb.from("payments").delete().eq("id",id);if(error)return alert(error.message);refreshCurrent()}
+
+function fillSettings(){["school_name","intake","fee_amount","bank_name","branch","account_name","account_number","payment_instructions"].forEach(k=>$("s_"+k).value=settings[k]??"");
+  $("s_allow_instalments").value=String(settings.allow_instalments!==false);$("s_registration_open").value=String(settings.registration_open!==false)}
+async function saveSettings(){
+  const v=k=>$("s_"+k).value.trim()||null;
+  const fee=$("s_fee_amount").value;
+  const {error}=await sb.from("school_settings").update({school_name:v("school_name")||"Mama's School of Sewing Excellence",intake:v("intake")||"",fee_amount:fee===""?null:Number(fee),
+    allow_instalments:$("s_allow_instalments").value==="true",bank_name:v("bank_name"),branch:v("branch"),account_name:v("account_name"),account_number:v("account_number"),
+    payment_instructions:v("payment_instructions"),registration_open:$("s_registration_open").value==="true"}).eq("id",1);
+  if(error)return msg("setMsg",error.message,false);await load();msg("setMsg","Settings saved.",true);
+}
+
+function matchStatement(){
+  const lines=$("stmt").value.split(/\r?\n/).filter(l=>l.trim());const out=[];
+  lines.forEach((l,i)=>{const m=l.toUpperCase().match(/MSSE[\s-]?(\d{4})[\s-]?(\d{1,4})/);if(!m)return;
+    const ref=`MSSE-${m[1]}-${m[2].padStart(4,"0")}`;const a=apps.find(x=>x.ref===ref);
+    const cleaned=l.replace(m[0]," ").replace(/\b\d{1,2}[\/.-]\d{1,2}[\/.-]\d{2,4}\b/g," ");
+    const nums=[...cleaned.matchAll(/-?\d{1,3}(?:,\d{3})*(?:\.\d{2})|-?\d+\.\d{2}/g)].map(n=>Math.abs(Number(n[0].replace(/,/g,"")))).filter(n=>n>0);
+    const dm=l.match(/\b(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{2,4})\b/);let date="";if(dm){const y=dm[3].length===2?"20"+dm[3]:dm[3];date=`${y}-${dm[2].padStart(2,"0")}-${dm[1].padStart(2,"0")}`}
+    out.push({i,line:l,ref,a,amount:nums[0]||"",date});
+  });
+  $("matchOut").innerHTML=out.length?`<div class="tablewrap"><table style="min-width:700px"><thead><tr><th>Statement line</th><th>Applicant</th><th>Amount</th><th>Date</th><th></th></tr></thead><tbody>${out.map(o=>`<tr style="cursor:default"><td style="white-space:normal;max-width:320px;font-size:13px">${esc(o.line)}</td><td>${o.a?`<b>${esc(o.ref)}</b><br>${esc(o.a.full_name)}<br><span class="muted">balance ${o.a.balance==null?"—":kina(o.a.balance)}</span>`:`<span style="color:var(--red)">${esc(o.ref)} not found</span>`}</td><td><input id="m_amt_${o.i}" type="number" step="0.01" value="${o.amount}" style="width:110px"></td><td><input id="m_date_${o.i}" type="date" value="${o.date}" style="width:150px"></td><td>${o.a?`<button class="btn sm gold" id="m_btn_${o.i}" onclick="recordMatch(${o.i},'${o.a.id}')">Record</button>`:""}</td></tr>`).join("")}</tbody></table></div>`
+    :'<p class="muted">No MSSE reference numbers found in the pasted text.</p>';
+}
+async function recordMatch(i,appId){
+  const amount=Number($("m_amt_"+i).value);if(!(amount>0))return alert("Check the amount.");
+  const date=$("m_date_"+i).value||new Date().toLocaleDateString("en-CA",{timeZone:"Pacific/Port_Moresby"});
+  const {error}=await sb.from("payments").insert({application_id:appId,amount,paid_on:date,method:"Bank deposit",notes:"Matched from bank statement"});
+  if(error)return alert(error.message);$("m_btn_"+i).outerHTML='<span class="tag t-Paid">Recorded</span>';load();
+}
+
+function exportCsv(){
+  const cols=["ref","created_at","full_name","gender","date_of_birth","phone","whatsapp","email","address","province","emergency_name","emergency_phone","education","experience","owns_machine","preferred_session","organisation","heard_from","goals","status","fee","total_paid","balance","payment_status","last_paid_on","staff_notes"];
+  const q=v=>`"${String(v??"").replace(/"/g,'""')}"`;
+  const csv=[cols.join(",")].concat(filtered().map(x=>cols.map(c=>q(x[c])).join(","))).join("\r\n");
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["﻿"+csv],{type:"text/csv"}));
+  a.download=`sewing-school-applicants-${new Date().toLocaleDateString("en-CA",{timeZone:"Pacific/Port_Moresby"})}.csv`;a.click();
+}
+document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x===t));["list","match","settings"].forEach(v=>$("v-"+v).classList.toggle("hide",v!==t.dataset.v))});
+start();
+</script>
+</body>
+</html>
