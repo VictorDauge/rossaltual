@@ -1,0 +1,9 @@
+[
+  {"id":"tailored-suit","name":"Tailored Suit (Men / Women)","category":"Suits","price":null,"sizes":["Made to measure"],"status":"order","image":"tailored-suits.png","description":"Professional and formal suits cut to your measurements. Choose fabric and colour at fitting.","added":"2026-12-16"},
+  {"id":"school-uniform","name":"School Uniform","category":"Uniforms","price":null,"sizes":["Child","Teen","Adult"],"status":"order","image":"school-uniforms.png","description":"Uniforms for students and schools. Bulk orders for institutions welcome.","added":"2026-12-16"},
+  {"id":"lawyer-gown","name":"Lawyer Gown & Bibs","category":"Legal wear","price":null,"sizes":["Made to measure"],"status":"order","image":"lawyer-gowns-bibs.png","description":"Professional legal attire for registered lawyers and judges.","added":"2026-12-16"},
+  {"id":"evening-outfit","name":"Evening & Special Day Outfit","category":"Special occasion","price":null,"sizes":["Made to measure"],"status":"order","image":"evening-special-day.png","description":"Outfits for weddings, graduations, church and family celebrations.","added":"2026-12-16"},
+  {"id":"children-wear","name":"Children's Wear","category":"Children","price":null,"sizes":["Infant","Child","Teen"],"status":"order","image":"children-wear.png","description":"Comfortable, stylish clothing for children and Children's Ministry groups.","added":"2026-12-16"},
+  {"id":"work-wear","name":"Work Wear","category":"Work wear","price":null,"sizes":["S","M","L","XL","XXL"],"status":"order","image":"work-wear.png","description":"Practical, durable work wear for teams and businesses.","added":"2026-12-16"},
+  {"id":"corporate-wear","name":"Brand & Corporate Wear","category":"Corporate","price":null,"sizes":["S","M","L","XL","XXL"],"status":"order","image":"brand-corporate-wear.png","description":"Branded shirts and corporate outfits for organisations, SMEs and events.","added":"2026-12-16"}
+]
